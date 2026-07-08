@@ -1,22 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import dynamic from "next/dynamic";
-import { useRef } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { Calendar, FileText, Play } from "lucide-react";
-import { Particles } from "@/components/ui/Particles";
 import { Counter } from "@/components/ui/Counter";
-
-const Drone3D = dynamic(() => import("@/components/three/Drone3D"), {
-  ssr: false,
-  loading: () => (
-    <div className="skeleton h-full w-full rounded-3xl" aria-hidden="true" />
-  ),
-});
 
 const stats = [
   { value: 1000, suffix: "+", label: "Flights Completed" },
@@ -24,33 +12,14 @@ const stats = [
   { value: 99.9, suffix: "%", label: "Mission Success Rate", decimals: 1 },
 ];
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
 export function Hero() {
   const reduce = useReducedMotion();
-  const droneWrap = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (reduce || !droneWrap.current) return;
-    gsap.to(droneWrap.current, {
-      yPercent: 18,
-      rotate: 3,
-      ease: "none",
-      scrollTrigger: {
-        trigger: droneWrap.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      },
-    });
-  }, [reduce]);
 
   return (
     <section
       aria-labelledby="hero-heading"
       className="relative flex min-h-screen items-center overflow-hidden pt-16"
     >
-      <Particles />
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2">
         <div>
           <motion.p
@@ -129,8 +98,15 @@ export function Hero() {
           </motion.dl>
         </div>
 
-        <div ref={droneWrap} className="relative h-[320px] sm:h-[420px] lg:h-[540px]">
-          <Drone3D className="h-full w-full" />
+        <div className="relative h-[320px] sm:h-[420px] lg:h-[540px]">
+          <Image
+            src="/hero-drone.webp"
+            alt="AI-powered drone"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="rounded-3xl object-contain"
+          />
         </div>
       </div>
     </section>
